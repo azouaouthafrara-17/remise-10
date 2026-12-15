@@ -1,3 +1,7 @@
+<?php
+require_once __DIR__ . '/../src/Remise.php';
+?>
+
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -10,17 +14,17 @@
 
     <form method="post">
         <label>Montant :</label>
-        <input type="number" name="montant" 
+        <input type="number" name="montant"
                min="0" step="0.01" required>
         <button type="submit">Calcul</button>
     </form>
 
     <?php
-    if (isset($_POST['montant'])) {
-        $montant = $_POST['montant'];
-        $remise = $montant * 0.10;
+    if (isset($_POST['montant']) && is_numeric($_POST['montant']) && $_POST['montant'] >= 0) {
+        $remise = new Remise();
+        $resultat = $remise->calcul((float) $_POST['montant']);
 
-        echo "La remise est de : " . $remise . " €";
+        echo "La remise est de : " . $resultat . " €";
     }
     ?>
 
